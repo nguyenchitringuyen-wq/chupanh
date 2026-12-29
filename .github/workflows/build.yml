@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [main] # hoặc bỏ branches nếu muốn chạy mọi nhánh
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: VN-RTK-Mini-android
+        working-directory: ChupAnh
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,13 +26,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Nhung Tailwind de chay offline
-        run: |
-          ASSETS_DIR="app/src/main/assets"
-          mkdir -p "$ASSETS_DIR"
-          curl -fsSL --retry 3 https://cdn.tailwindcss.com -o "$ASSETS_DIR/tailwind.js"
-          sed -i 's#https://cdn.tailwindcss.com#tailwind.js#g' "$ASSETS_DIR/index.html"
-
       - name: Assemble Debug APK
         run: |
           if [ -f "./gradlew" ]; then
@@ -45,6 +38,6 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VN-RTK-Mini-apk
-          path: VN-RTK-Mini-android/app/build/outputs/apk/debug/app-debug.apk
+          name: ChupAnh-apk
+          path: ChupAnh/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
