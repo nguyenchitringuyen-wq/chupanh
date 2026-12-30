@@ -1,4 +1,5 @@
 name: Build APK
+
 on:
   push:
   workflow_dispatch:
@@ -22,10 +23,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: gradle assembleDebug --stacktrace
+        run: |
+          FILE=$(find . -name settings.gradle.kts | head -n 1)
+          if [ -z "$FILE" ]; then echo "Không tìm thấy settings.gradle.kts"; ls -R; exit 1; fi
+          gradle -p "$(dirname "$FILE")" assembleDebug --stacktrace
 
       - name: Tải APK lên
         uses: actions/upload-artifact@v4
         with:
           name: CongTrinhPhoto-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: '**/build/outputs/apk/debug/*.apk'
