@@ -206,7 +206,7 @@ fun CongTrinhApp() {
             },
             confirmButton = {
                 Button(onClick = {
-                    val safe = name.trim().replace(Regex("[\\/:*?"<>|]"), "_")
+                    val safe = name.trim().replace(Regex("[\\\\/:*?\"<>|]"), "_")
                     if (safe.isNotEmpty()) {
                         File(rootDir, safe).mkdirs()
                         refreshProjects()
@@ -228,7 +228,7 @@ fun CongTrinhApp() {
             },
             confirmButton = {
                 Button(onClick = {
-                    val safe = newName.trim().replace(Regex("[\\/:*?"<>|]"), "_")
+                    val safe = newName.trim().replace(Regex("[\\\\/:*?\"<>|]"), "_")
                     if (safe.isNotEmpty()) {
                         target.renameTo(File(rootDir, safe))
                         refreshProjects()
